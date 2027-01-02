@@ -1,0 +1,62 @@
+# Platform matrix. STATUS: written, NOT YET RUN anywhere (this repository was developed on Linux x86-64 only). The first run will
+# likely show Windows/macOS/BSD test failures (for example unix-only file-mode tests); fix or gate them and update docs/SUPPORT_MATRIX.md
+# from the real results, never before.
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --all-targets
+      - run: cargo test --release
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85.0
+      - run: cargo build --release
+  freebsd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          prepare: pkg install -y rust
+          run: cargo test --release
+  linux-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y valgrind python3
+      - run: scripts/check_header.sh
+      - run: scripts/interop_starttls.sh
+  interop:
+    # The interoperability scripts that passed on the author's Linux machine (2026-12-29): FerroTLS against OpenSSL and curl.
+    # Several scripts use the names ferro.test, wrong.test and public.ferro.test, which must resolve to 127.0.0.1.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y openssl curl python3
+      - run: echo "127.0.0.1 ferro.test wrong.test public.ferro.test" | sudo tee -a /etc/hosts
+      - run: |
+          for s in interop_openssl interop_curl interop_tls12 interop_tls13_pha interop_starttls interop_dtls interop_early interop_ccm interop_aio; do
+            echo "== $s"; bash scripts/$s.sh || exit 1
+          done
+  quality:
+    # Added in Step 198; same status as the rest of this file: written, never run on a hosted runner.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: scripts/rustdoc.sh
+      - run: RUSTFLAGS="-C overflow-checks=on" cargo test --release
+      - run: sudo apt-get update && sudo apt-get install -y valgrind
+      - run: scripts/ctcheck.sh

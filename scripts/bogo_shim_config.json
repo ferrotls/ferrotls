@@ -1,0 +1,32 @@
+{
+ "DisabledTests": {
+  "*-TLS1-*": "FerroTLS has no TLS 1.0 (by design)",
+  "*-TLS1": "FerroTLS has no TLS 1.0 (by design)",
+  "TLS1-*": "FerroTLS has no TLS 1.0 (by design)",
+  "*-TLS11-*": "FerroTLS has no TLS 1.1 (by design)",
+  "*-TLS11": "FerroTLS has no TLS 1.1 (by design)",
+  "TLS11-*": "FerroTLS has no TLS 1.1 (by design)",
+  "*TLS1-TLS": "no TLS 1.0",
+  "*TLS11-TLS": "no TLS 1.1",
+  "*-RSA_WITH_*": "static RSA / CBC suites are not supported (by design)",
+  "NoSSL3*": "no SSL 3.0",
+  "MaxCBCPadding": "no CBC",
+  "*_CBC_*": "CBC suites unsupported (by design)",
+  "NoExtendedMasterSecret*": "extended_master_secret is mandatory in FerroTLS TLS 1.2 (by design)",
+  "ExtendedMasterSecret-NoTo*": "EMS mandatory (by design)",
+  "OmitExtensions-*TLS12": "EMS mandatory (by design)",
+  "EmptyExtensions-ClientHello-TLS12": "EMS mandatory (by design)",
+  "Server-SignDefault-RSA_PKCS1*": "RSA PKCS#1 v1.5 signing not offered; PSS only (by design)",
+  "ServerAuth-SHA1-Fallback*": "SHA-1 signatures unsupported (by design)",
+  "Client-SignDefault-RSA_PKCS1_SHA1*": "SHA-1 unsupported (by design)",
+  "LargeMessage": "FerroTLS caps certificate chains at 10 (by design)",
+  "Renegotiate-*": "renegotiation refused (by design)",
+  "Basic-Server-RSA*": "runner client offers only RSA PKCS#1 v1.5 signature schemes; FerroTLS signs RSA with PSS only (by design)",
+  "ServerAuth-SignatureType": "PKCS#1 v1.5 signing not offered (by design)",
+  "NoCommonSignatureAlgorithms-TLS12-Fallback": "PKCS#1 v1.5 signing not offered (by design)",
+  "Client-SignDefault-RSA_PKCS1*": "PKCS#1 v1.5 client signing not offered (by design)",
+  "*Resume-Client-TLS12": "TLS 1.2 resumption not implemented (by design)",
+  "TrailingDataWithFinished-Resume-*": "TLS 1.2 resumption not implemented (by design)",
+  "EmptyExtensions-ServerHello-TLS12": "EMS mandatory (by design)"
+ }
+}

@@ -1,0 +1,30 @@
+<script>
+/* FerroTLS rustdoc: adds a short plain-language tooltip to the Rust-specific words in signatures (Result, Option, Arc, Vec, ...),
+   and a banner link target fix. Progressive enhancement only: without JavaScript the documentation is complete. */
+(function () {
+  var gloss = {
+    "Result": "Either a success value or an error. In C terms: a return code plus an out-parameter; the caller must look at which one it got.",
+    "Option": "A value that may be absent (like a nullable pointer or None/null); the caller has to handle the absent case.",
+    "Arc": "A shared, reference-counted pointer: several owners can hold the same object (like std::shared_ptr).",
+    "Vec": "A growable, owned array (like std::vector). Vec<u8> is an owned byte buffer.",
+    "String": "An owned, growable UTF-8 text.",
+    "Box": "An owned heap allocation.",
+    "Duration": "A length of time.",
+    "Instant": "A point on a monotonic clock (not wall-clock time).",
+    "Read": "Something bytes can be read from (a socket, a file, a buffer).",
+    "Write": "Something bytes can be written to.",
+    "Self": "The type this item belongs to."
+  };
+  function annotate() {
+    var sel = ".item-decl a, .code-header a, .docblock code a, .sidebar a";
+    document.querySelectorAll(".item-decl a, .code-header a").forEach(function (a) {
+      var t = a.textContent;
+      if (gloss[t] && !a.hasAttribute("data-ferro-gloss")) {
+        a.setAttribute("data-ferro-gloss", "1");
+        a.setAttribute("title", gloss[t]);
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", annotate); else annotate();
+})();
+</script>

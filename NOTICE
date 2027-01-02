@@ -1,0 +1,8 @@
+FerroTLS
+Copyright 2026 The Neus Foundation
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+FerroTLS contains no third-party source code. Its one dependency, FerroCrypto (crates.io), is a separate crate by the same author with its own
+license notice. Protocol and algorithm identifiers follow the published standards (IETF RFCs, NIST FIPS); the implementation is written from those
+specifications.

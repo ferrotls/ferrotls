@@ -1,0 +1,52 @@
+[package]
+name = "ferrotls"
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "FerroTLS: an independently implemented TLS library in Rust (work in progress, not security-reviewed)."
+repository = "https://github.com/FerroTLS/FerroTLS"
+homepage = "https://www.ferrolibrary.org/projects/ferrotls/"
+documentation = "https://github.com/FerroTLS/FerroTLS/tree/main/docs"
+readme = "README.md"
+authors = ["The Neus Foundation"]
+keywords = ["tls", "quic", "security", "networking", "cryptography"]
+categories = ["cryptography", "network-programming"]
+publish = true
+# Only what a user of the crate needs: source, C header, licence/notice, readme and the user-facing documents (docs.rs also needs docs/rustdoc).
+# Tests, scripts, fuzz targets, bindings, evidence reports and the vendored FerroCrypto stay in the repository.
+include = [
+  "/Cargo.toml", "/README.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md", "/SECURITY.md",
+  "/src/**", "/include/ferrotls.h",
+  "/docs/rustdoc/**",
+  "/docs/api.md", "/docs/architecture.md", "/docs/bindings.md", "/docs/certificates.md", "/docs/security.md", "/docs/interoperability.md",
+  "/docs/SUPPORT_MATRIX.md", "/docs/STATUS.md", "/docs/OPEN-ITEMS.md", "/docs/RELEASE-alpha1.md", "/docs/RUSTDOC.md",
+  "/docs/SNI-SERVER.md", "/docs/DELEGATED-CREDENTIALS.md", "/docs/ASYNC.md", "/docs/DTLS.md", "/docs/TLS12.md", "/docs/CERT-COMPRESSION.md", "/docs/quic-integration.md",
+]
+
+# Dependency policy: no third-party crates. The only dependency is the author's own FerroCrypto, taken from crates.io.
+[features]
+# Test tooling only (scripts/ctcheck_handshake.sh): marks random bytes and keys as secret for Valgrind. Never enable in production.
+ctcheck = ["ferrocrypto/ctcheck"]
+
+[lib]
+# rlib for Rust users; staticlib and cdylib for the C ABI (include/ferrotls.h, src/ffi.rs)
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[dependencies]
+# The author's own FerroCrypto from crates.io (experimental, not security-verified). Until the version with `ferrocrypto::primitives` is published, .cargo/config.toml
+# patches it with vendor/ferrocrypto (see vendor/VENDOR.md and docs/FERROCRYPTO.md). Pinned to the exact alpha it was tested with (a plain "0.1.0" would not match a pre-release anyway).
+ferrocrypto = "=0.1.0-alpha.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ferro_check_ffi)'] }
+
+[package.metadata.docs.rs]
+# Same theme and banner as scripts/rustdoc.sh (paths are relative to the crate root).
+rustdoc-args = [
+  "--theme", "docs/rustdoc/ferro.css",
+  "--default-theme", "ferro",
+  "--extend-css", "docs/rustdoc/extra.css",
+  "--html-in-header", "docs/rustdoc/header.html",
+  "--html-before-content", "docs/rustdoc/banner.html",
+]

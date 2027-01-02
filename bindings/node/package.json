@@ -1,0 +1,10 @@
+{
+  "name": "ferrotls",
+  "version": "0.1.0-alpha.1",
+  "description": "FerroTLS Node.js binding (koffi over the C ABI). Sans-IO. Tested on Node 22 / Linux x86-64.",
+  "main": "ferrotls.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": { "test": "node test/test.js" },
+  "dependencies": { "koffi": "^2.9.0" }
+}

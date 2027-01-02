@@ -1,0 +1,16 @@
+<div id="ferro-banner" role="note">
+  <b>FerroTLS API reference.</b> Not a Rust developer? Read the
+  <a data-ferro-link="ferrotls/index.html#reading-this-documentation-if-you-do-not-know-rust">short guide to Rust notation</a>, then the
+  <a data-ferro-link="ferrotls/ffi/index.html">C ABI</a> (used by the C, C++, Python, Go and Java bindings) or the
+  <a data-ferro-link="ferrotls/api/index.html">main API</a>. Experimental software: no independent security review yet.
+</div>
+<script>
+function ferroBanner() {
+  var v = document.querySelector('meta[name="rustdoc-vars"]');
+  var root = v ? v.getAttribute("data-root-path") : "./";
+  var b = document.getElementById("ferro-banner"), m = document.querySelector(".width-limiter");
+  if (b && m) m.insertBefore(b, m.firstChild); /* rustdoc's page grid has no slot between <body> and the content, so the banner is moved into the content column */
+  document.querySelectorAll("a[data-ferro-link]").forEach(function (a) { a.setAttribute("href", root + a.getAttribute("data-ferro-link")); });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ferroBanner); else ferroBanner();
+</script>

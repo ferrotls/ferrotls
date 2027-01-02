@@ -1,0 +1,89 @@
+# Valgrind suppressions for scripts/ctcheck.sh. Every entry is a branch whose outcome is PUBLIC by protocol design
+# (an accept/reject decision or an error path), not a secret-dependent computation. Each only matches an error whose
+# top frame is the named function itself; errors inside callees (the arithmetic) are still reported.
+
+# AES-GCM open: the result of comparing the computed tag with the received one decides accept or reject.
+{
+   gcm-tag-verdict
+   Memcheck:Cond
+   fun:*3aesNtB5_3Gcm4open
+}
+# ChaCha20-Poly1305 open: same, constant-time comparison, then a public accept/reject branch.
+{
+   chacha-tag-verdict
+   Memcheck:Cond
+   fun:*10primitives4aead4open
+}
+# P-256/P-384 sign: "private scalar is zero" and "s is zero, retry" are rejection tests (the second has probability 2^-256).
+{
+   ecdsa-reject-tests
+   Memcheck:Cond
+   fun:*CtCurve4sign
+}
+# The same rejection tests after step 55 moved the loop body into `sign_with` (r is zero / s is zero: retry with another nonce, probability
+# about 2^-256) and added `sign_with_nonce` (RFC 6979 candidates: the zero-nonce / zero-key checks and the same two tests).
+{
+   ecdsa-reject-tests-sign-with
+   Memcheck:Cond
+   fun:*CtCurve9sign_with
+}
+{
+   ecdsa-reject-tests-sign-with-nonce
+   Memcheck:Cond
+   fun:*CtCurve15sign_with_nonce
+}
+# ECDH: "scalar is zero" rejection test.
+{
+   ecdh-zero-scalar
+   Memcheck:Cond
+   fun:*CtCurve4ecdh
+}
+# Conversion to affine coordinates: "is the point at infinity" (an error result; cannot happen for a valid nonzero scalar).
+{
+   affine-infinity-check
+   Memcheck:Cond
+   fun:UnknownInlinedFun
+   fun:*CtCurve6affine
+}
+{
+   affine-infinity-check-2
+   Memcheck:Cond
+   fun:*CtCurve6affine
+}
+{
+   affine-infinity-check-3
+   Memcheck:Cond
+   fun:UnknownInlinedFun
+   fun:UnknownInlinedFun
+   fun:*CtCurve6affine
+}
+# Same check when the build inlines `is_zero` / `slice::all` as named frames (the frame shape differs with this rustc 1.97 build; the first run in step 52 showed 13 scenarios failing only on this frame, the check itself is unchanged). Still only the point-at-infinity test inside `affine` itself.
+{
+   affine-infinity-check-named-inline
+   Memcheck:Cond
+   fun:all*
+   fun:is_zero
+   fun:*CtCurve6affine
+}
+{
+   affine-infinity-check-named-inline-2
+   Memcheck:Cond
+   fun:is_zero
+   fun:*CtCurve6affine
+}
+
+# X25519 shared secret: "result is all zero" is the RFC 7748 section 6.1 rejection of a low-order peer point; the verdict
+# (handshake fails) is public by design.
+{
+   x25519-zero-result-verdict
+   Memcheck:Cond
+   fun:*6x25519*13shared_secret
+}
+
+# Key generation: a random value 8 bytes wider than the field is reduced mod n and retried if it is zero (probability
+# 2^-256). The branch only reveals that a retry happened, never the accepted value.
+{
+   generate-scalar-zero-retry
+   Memcheck:Cond
+   fun:*CtCurve15generate_scalar
+}

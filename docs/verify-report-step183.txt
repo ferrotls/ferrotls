@@ -1,0 +1,41 @@
+FerroTLS verification report
+date:    2026-12-14T11:10:54Z
+host:    Linux 6.18.44-fc-v1607 x86_64
+rustc:   rustc 1.97.0 (2d8144b78 2026-07-07)
+cargo:   cargo 1.97.0 (c980f4866 2026-06-30)
+go:      go version go1.24.7 linux/amd64
+python:  Python 3.13.18
+openssl: OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+valgrind:valgrind-3.22.0
+tree:    70d54418e959 (md5 of src/**/*.rs), version = "0.1.0"
+ferrocrypto source: vendored (vendor/)
+----------------------------------------------------------------
+INTEROP_ONLY=1: tests, constant-time, fuzzing and bindings are not run
+PASS  interop: OpenSSL  (189 s)
+PASS  interop: curl  (0 s)
+SKIP  interop: GnuTLS  (no gnutls-cli)
+PASS  interop: wolfSSL DTLS 1.3  (39 s)
+PASS  interop: wolfSSL TLS 1.3 PSK over TCP  (10 s)
+PASS  interop: DTLS over a lossy relay (LOSSY_SEEDS seeds, default 4, 20% loss; takes about 9 minutes)  (600 s)
+PASS  interop: Mbed TLS  (41 s)
+PASS  interop: Botan (CLI + C++ harness)  (201 s)
+PASS  interop: NSS  (456 s)
+PASS  interop: LibreSSL  (160 s)
+INFO  tlsfuzzer tls13: 21 of 57 scripts pass fully, probes pass=2339 fail=588   (recorded: Step 152 run: 18 of 57 scripts, 2208 probes pass / 719 fail; 8 scripts cannot start (client-certificate arguments, kyber-py). The Step 122 figure of about 2620 of 3350 came from a different set of runnable scripts)
+INFO  tlsfuzzer tls12: 24 of 111 scripts pass fully, probes pass=4617 fail=2048   (recorded: Step 151 run A: 27 of 111 scripts, 4619 probes pass / 2046 fail, 10 not runnable; a few probes flake)
+PASS  interop: interop_tls12  (36 s)
+PASS  interop: interop_early  (16 s)
+PASS  interop: interop_export  (30 s)
+PASS  interop: interop_ccm  (4 s)
+PASS  interop: interop_ccm12  (9 s)
+PASS  interop: interop_ffdhe  (30 s)
+PASS  interop: interop_tls13_pha  (14 s)
+PASS  interop: interop_tls13_cookie  (0 s)
+PASS  interop: interop_aio  (40 s)
+PASS  interop: interop_dtls  (132 s)
+PASS  interop: interop_starttls  (64 s)
+SKIP  interop: Go-library peers (export, mlkem, ech, quic)  (needs Go 1.25+, found go1.24.7)
+SKIP  BoGo  (set BORINGSSL=<checkout of boringssl> and have go installed)
+----------------------------------------------------------------
+RESULT: no stage failed (skips are listed above; a skipped stage proves nothing)
+Send back: /tmp/ffd/verify2.txt

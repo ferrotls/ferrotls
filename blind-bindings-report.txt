@@ -1,0 +1,74 @@
+=== node ===
+
+up to date in 923ms
+ok   version
+ok   handshake completes
+ok   TLS 1.3
+ok   ALPN http/1.1
+ok   data client->server
+ok   clean EOF after close_notify
+ok   wrong server name is refused
+ok   DTLS 1.3 handshake completes
+ok   DTLS 1.3 data client->server
+ok   DTLS 1.3 exporter agrees
+ok   DTLS 1.3 clean EOF
+ok   DTLS 1.2 handshake completes
+ok   DTLS 1.2 data client->server
+ok   DTLS 1.2 exporter agrees
+ok   DTLS 1.2 clean EOF
+ok   DTLS 1.3 KeyUpdate keeps data flowing
+ok   SRTP keys agree
+ok   bad DTLS version refused
+ok   connection IDs negotiated
+ok   a datagram names the server's ID
+ok   DTLS 1.2 has connection IDs too (tls12_cid)
+ok   DTLS 1.3 resumes from a ticket
+ok   external PSK (dhe) between certificate-less endpoints
+ok   external PSK (ke_only) between certificate-less endpoints
+ok   a short PSK secret is refused
+ok   an unknown PSK mode name is refused
+ok   post-auth: states before asking
+ok   a client cannot ask
+ok   no extension offered: PEER_INCOMPATIBLE
+ok   replay capacity 0 refused
+ok   replay protection on: the first ticket still resumes once
+ok   short cookie secret refused
+ok   stateless front-end answers with a HelloRetryRequest
+ok   handshake completes on a NEW session after the stateless retry
+ok   no cookies configured: the front-end never retries
+ok   CA certificate loads as one root
+ok   CA certificate is PEM
+ok   CA reloads from PEM
+ok   a bad permitted range is refused
+ok   an invalid name is refused
+ok   zero days refused
+ok   a.example.test: handshake completes through the resolver
+ok   a.example.test: server sees the SNI name
+ok   a.example.test: h2 offer lands on http/1.1
+ok   b.example.test: handshake completes through the resolver
+ok   b.example.test: server sees the SNI name
+ok   b.example.test: h2 offer lands on http/1.1
+ok   resolver got the name and the ALPN offer
+ok   no opinion: the default certificate is served
+ok   a client that does not trust the CA refuses the certificate (status -4)
+ok   a throwing resolver is contained, default certificate used
+ok   a certificate outside the CA constraint is refused by the client
+ok   serverName on a client session is an error
+ok   a certificate without DelegationUsage cannot issue a credential
+ok   offering without a served credential: normal handshake, no credential used
+ok   echo, ALPN, version, large transfer, clean close
+ok   wrong name and unknown CA are refused
+ok   no usable CA material is an error, not "trust nothing silently"
+ok   truncation without close_notify is an error, not an end
+ok   SNI chooser and servername
+ok   resumption with a shared client config
+ok   HTTPS client and server
+node     PASS
+kotlin   SKIP (no kotlinc)
+swift    SKIP (no swift)
+csharp   SKIP (no dotnet)
+zig      SKIP (no zig)
+dart     SKIP (no dart)
+lua      SKIP (no luajit)
+julia    SKIP (no julia)
+fortran  SKIP (no gfortran)

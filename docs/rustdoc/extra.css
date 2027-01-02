@@ -1,0 +1,40 @@
+/* FerroTLS rustdoc extras (--extend-css). Aim: readable for developers who do not know Rust.
+   Everything is cosmetic; no content is removed from the generated HTML except the two compiler-generated sections below,
+   which are hidden by CSS only (they list trait implementations the compiler adds to every type: Send, Sync, From, Into, ...). */
+
+/* Rust-compiler-generated noise that means nothing to a reader from another language */
+#synthetic-implementations, #synthetic-implementations-list,
+#blanket-implementations, #blanket-implementations-list,
+.sidebar-elems a[href="#synthetic-implementations"], .sidebar-elems a[href="#blanket-implementations"],
+.sidebar-elems li a[href="#synthetic-implementations"], .sidebar-elems li a[href="#blanket-implementations"] { display: none; }
+h2#synthetic-implementations, h2#blanket-implementations { display: none; }
+
+/* Roomier reading: larger body text and line height, wider measure for the prose */
+:root[data-theme="ferro"] body { font-size: 1.0625rem; line-height: 1.6; }
+:root[data-theme="ferro"] .docblock p, :root[data-theme="ferro"] .docblock li { line-height: 1.6; }
+:root[data-theme="ferro"] .docblock table { border-collapse: collapse; margin: 1em 0; }
+:root[data-theme="ferro"] .docblock th, :root[data-theme="ferro"] .docblock td { border: 1px solid var(--border-color); padding: .4em .7em; text-align: left; vertical-align: top; }
+:root[data-theme="ferro"] .docblock th { background: var(--code-block-background-color); }
+
+/* Item names and signatures: keep them monospace but not tiny */
+:root[data-theme="ferro"] .item-decl, :root[data-theme="ferro"] .code-header { font-size: 1rem; }
+
+/* The banner that points non-Rust readers to the C ABI and the glossary */
+/* hidden until the script has moved it into the content column (rustdoc's page layout has no place for it before that) */
+body > #ferro-banner { display: none; }
+#ferro-banner { display: block; border-radius: 4px; margin-bottom: 1rem !important; margin: 0; padding: .55rem 1rem; font-size: .92rem; line-height: 1.4;
+  background: #e8f1fb; color: #1c2430; border-bottom: 1px solid #b8cde4; }
+#ferro-banner a { color: #0b5cad; text-decoration: underline; }
+#ferro-banner b { font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="ferro"]) #ferro-banner { background: #243447; color: #e6edf5; border-bottom-color: #3b5370; }
+  :root:not([data-theme="light"]):not([data-theme="ferro"]) #ferro-banner a { color: #8ec2ff; }
+}
+:root[data-theme="dark"] #ferro-banner, :root[data-theme="ayu"] #ferro-banner { background: #243447; color: #e6edf5; border-bottom-color: #3b5370; }
+:root[data-theme="dark"] #ferro-banner a, :root[data-theme="ayu"] #ferro-banner a { color: #8ec2ff; }
+
+/* Tooltips added by header.html get a dotted underline so that they can be found */
+[data-ferro-gloss] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+
+/* Sans-serif text for the ferro theme (the Fira fonts ship with rustdoc); code stays monospace */
+:root[data-theme="ferro"] { --font-family: "Fira Sans", sans-serif; --font-family-code: "Source Code Pro", "Fira Mono", monospace; }

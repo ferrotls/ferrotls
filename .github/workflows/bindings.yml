@@ -1,0 +1,48 @@
+name: bindings
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {run: scripts/test_python_binding.sh}]
+  go:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: actions/setup-go@v5, with: {go-version: stable}}, {run: scripts/test_go_binding.sh}]
+  c-cpp:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {run: scripts/test_c_abi.sh}, {run: scripts/test_cpp.sh}]
+  csharp:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: actions/setup-dotnet@v4, with: {dotnet-version: 8.0.x}}, {run: scripts/test_csharp_binding.sh}]
+  zig:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: mlugg/setup-zig@v1, with: {version: 0.13.0}}, {run: scripts/test_zig_binding.sh}]
+  julia:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: julia-actions/setup-julia@v2, with: {version: '1'}}, {run: scripts/test_julia_binding.sh}]
+  dart:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: dart-lang/setup-dart@v1}, {run: scripts/test_dart_binding.sh}]
+  lua:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {run: sudo apt-get update && sudo apt-get install -y luajit}, {run: scripts/test_lua_binding.sh}]
+  fortran:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {run: sudo apt-get update && sudo apt-get install -y gfortran}, {run: scripts/test_fortran_binding.sh}]
+  ruby:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: ruby/setup-ruby@v1, with: {ruby-version: '3.3'}}, {run: scripts/test_ruby_binding.sh}]
+  php:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: shivammathur/setup-php@v2, with: {php-version: '8.3', extensions: ffi}}, {run: scripts/test_php_binding.sh}]
+  java:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: actions/setup-java@v4, with: {distribution: temurin, java-version: '21'}}, {run: scripts/test_java_binding.sh}]
+  node:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: actions/setup-node@v4, with: {node-version: '22'}}, {run: scripts/test_node_binding.sh}]
+  kotlin:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: actions/setup-java@v4, with: {distribution: temurin, java-version: '21'}}, {run: sudo snap install kotlin --classic}, {run: scripts/test_kotlin_binding.sh}]
+  swift:
+    runs-on: ubuntu-latest
+    steps: [{uses: actions/checkout@v4}, {uses: dtolnay/rust-toolchain@stable}, {uses: swift-actions/setup-swift@v2}, {run: scripts/test_swift_binding.sh}]

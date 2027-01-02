@@ -1,0 +1,12 @@
+name = "FerroTLS"
+uuid = "6f1f3b7e-2c1a-4d5e-9a57-3d8f0c9a1b42"
+version = "0.1.0-alpha.1"
+
+[deps]
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c094b5e0b6"
+
+[targets]
+test = ["Test"]

@@ -1,0 +1,5 @@
+module CFerroTLS {
+    header "../../../../include/ferrotls.h"
+    link "ferrotls"
+    export *
+}

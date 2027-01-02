@@ -1,0 +1,36 @@
+soak: 2700s, server pid 11041, output in /tmp/ffd/soak_long
+soak: load stopped, draining 25 s
+SCENARIO plain                    ok=20621 UNEXPECTED_FAILURES=0
+SCENARIO compressed               ok=12108 UNEXPECTED_FAILURES=0
+SCENARIO mtls                     ok=8255 UNEXPECTED_FAILURES=0
+SCENARIO mtls+compressed          ok=6289 UNEXPECTED_FAILURES=0
+SCENARIO tls12                    ok=8214 UNEXPECTED_FAILURES=0
+SCENARIO tls12+mtls               ok=5015 UNEXPECTED_FAILURES=0
+SCENARIO resume x2                ok=8105 UNEXPECTED_FAILURES=0
+SCENARIO large 1 MiB              ok=2497 UNEXPECTED_FAILURES=0
+SCENARIO abort: garbage           ok=6536 UNEXPECTED_FAILURES=0
+SCENARIO abort: idle then drop    ok=4109 UNEXPECTED_FAILURES=0
+CLIENT TOTAL unexpected_failures=0
+libressl ok=5968 unexpected_failures=0
+nss ok=898 unexpected_failures=0
+openssl ok=5974 unexpected_failures=0
+server: 104218 connections accepted, 89161 finished cleanly, 15057 failed or abandoned (includes the deliberately bad ones), tls12=15521 resumed=40414 compressed=18697 with client certificate=22546
+RSS kB: idle 3536, max 7940, median 2nd quarter 7804, median 4th quarter 7848, final 7636; peak threads 10, peak fds 13, peak active 7
+after the drain: active=0 fds=6 (idle 6) threads=3 (idle 3)
+RESULT: PASS
+--- last STAT lines of the server ---
+STAT t=10 accepted=0 finished=0 failed=0 active=0 tls12=0 resumed=0 compressed=0 clientcert=0 rss_kb=3536 fds=6 threads=3
+STAT t=210 accepted=7753 finished=6671 failed=1077 active=5 tls12=1136 resumed=3045 compressed=1389 clientcert=1715 rss_kb=7100 fds=11 threads=8
+STAT t=410 accepted=15737 finished=13514 failed=2217 active=6 tls12=2359 resumed=6126 compressed=2848 clientcert=3460 rss_kb=7148 fds=12 threads=9
+STAT t=610 accepted=22882 finished=19569 failed=3307 active=6 tls12=3386 resumed=8842 compressed=4079 clientcert=5000 rss_kb=7164 fds=12 threads=9
+STAT t=810 accepted=30488 finished=26073 failed=4408 active=7 tls12=4507 resumed=11798 compressed=5457 clientcert=6637 rss_kb=7188 fds=13 threads=10
+STAT t=1010 accepted=38288 finished=32740 failed=5541 active=7 tls12=5669 resumed=14877 compressed=6807 clientcert=8292 rss_kb=7856 fds=13 threads=10
+STAT t=1210 accepted=46245 finished=39579 failed=6661 active=5 tls12=6860 resumed=17987 compressed=8222 clientcert=9982 rss_kb=7756 fds=11 threads=8
+STAT t=1410 accepted=54149 finished=46343 failed=7800 active=6 tls12=7982 resumed=20987 compressed=9751 clientcert=11682 rss_kb=7820 fds=12 threads=9
+STAT t=1610 accepted=61649 finished=52731 failed=8912 active=6 tls12=9109 resumed=23868 compressed=11114 clientcert=13310 rss_kb=7876 fds=12 threads=9
+STAT t=1810 accepted=69446 finished=59426 failed=10014 active=6 tls12=10321 resumed=26914 compressed=12504 clientcert=15048 rss_kb=7852 fds=12 threads=9
+STAT t=2010 accepted=77207 finished=66032 failed=11170 active=5 tls12=11503 resumed=29914 compressed=13900 clientcert=16677 rss_kb=7800 fds=11 threads=8
+STAT t=2210 accepted=84934 finished=72658 failed=12269 active=7 tls12=12645 resumed=33006 compressed=15213 clientcert=18292 rss_kb=7880 fds=13 threads=10
+STAT t=2410 accepted=92888 finished=79497 failed=13384 active=7 tls12=13820 resumed=36100 compressed=16622 clientcert=20066 rss_kb=7916 fds=13 threads=10
+STAT t=2610 accepted=100350 finished=85849 failed=14495 active=6 tls12=14923 resumed=38923 compressed=18010 clientcert=21696 rss_kb=7840 fds=12 threads=9
+STAT t=2740 accepted=104218 finished=89161 failed=15057 active=0 tls12=15521 resumed=40414 compressed=18697 clientcert=22546 rss_kb=7636 fds=6 threads=3

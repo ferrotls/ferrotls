@@ -1,0 +1,6 @@
+/target/
+/vendor/ferrocrypto/target/
+/fuzz-artifacts/
+**/__pycache__/
+**/node_modules/
+*.log

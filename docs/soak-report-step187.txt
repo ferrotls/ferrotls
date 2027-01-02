@@ -1,0 +1,68 @@
+soak: 1800s, server pid 1524, output in /tmp/ffd/soak187_tcp
+soak: load stopped, draining 25 s
+SCENARIO plain                    ok=16575 UNEXPECTED_FAILURES=0
+SCENARIO compressed               ok=9987 UNEXPECTED_FAILURES=0
+SCENARIO mtls                     ok=6726 UNEXPECTED_FAILURES=0
+SCENARIO mtls+compressed          ok=5349 UNEXPECTED_FAILURES=0
+SCENARIO tls12                    ok=6844 UNEXPECTED_FAILURES=0
+SCENARIO tls12+mtls               ok=4084 UNEXPECTED_FAILURES=0
+SCENARIO resume x2                ok=4073 UNEXPECTED_FAILURES=0
+SCENARIO large 1 MiB              ok=1419 UNEXPECTED_FAILURES=0
+SCENARIO abort: garbage           ok=3904 UNEXPECTED_FAILURES=0
+SCENARIO abort: idle then drop    ok=2029 UNEXPECTED_FAILURES=0
+SCENARIO 0-RTT then echo          ok=3301 UNEXPECTED_FAILURES=0
+SCENARIO KeyUpdate x4 mid-stream  ok=2724 UNEXPECTED_FAILURES=0
+CLIENT TOTAL unexpected_failures=0
+openssl ok=3995 unexpected_failures=0
+server: 78954 connections accepted, 69150 finished cleanly, 9804 failed or abandoned (includes the deliberately bad ones), tls12=12260 resumed=35589 compressed=15337 with client certificate=17491 early-data accepted=3301
+RSS kB: idle 3956, max 7500, median 2nd quarter 7208, median 4th quarter 7448, final 7312; peak threads 8, peak fds 12, peak active 5
+after the drain: active=0 fds=6 (idle 6) threads=3 (idle 3)
+RESULT: PASS
+
+=== in-process ===
+soak_inproc: 1200s, 3 threads, output in /tmp/ffd/soak187_inproc
+SCENARIO quic full                ok=142903 UNEXPECTED_FAILURES=0
+SCENARIO quic 0-RTT resumption    ok=143210 UNEXPECTED_FAILURES=0
+SCENARIO quic untrusted server    ok=143225 UNEXPECTED_FAILURES=0
+SCENARIO dtls13 no loss           ok=142845 UNEXPECTED_FAILURES=0
+SCENARIO dtls13 mtls              ok=142928 UNEXPECTED_FAILURES=0
+SCENARIO dtls13 garbage first     ok=142632 UNEXPECTED_FAILURES=0
+SCENARIO dtls13 3% loss           ok=142962 UNEXPECTED_FAILURES=0
+SCENARIO dtls13 10% loss          ok=143264 UNEXPECTED_FAILURES=0
+INPROC TOTAL unexpected_failures=0
+server: 1143969 connections accepted, 1143969 finished cleanly, 0 failed or abandoned (includes the deliberately bad ones), tls12=0 resumed=143210 compressed=0 with client certificate=0 early-data accepted=143210
+RSS kB: idle 3884, max 5884, median 2nd quarter 5872.0, median 4th quarter 5872.0, final 5884; peak threads 5, peak fds 5, peak active 0
+after the drain: active=0 fds=4 (idle 4) threads=2 (idle 2)
+RESULT: PASS
+
+=== valgrind (soak inproc, 60 s) ===
+==13118==   total heap usage: 4,744,865 allocs, 4,744,851 frees, 293,625,547 bytes allocated
+==13118==    definitely lost: 0 bytes in 0 blocks
+==13118==    indirectly lost: 0 bytes in 0 blocks
+==13118==      possibly lost: 304 bytes in 1 blocks
+==13118== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== ctcheck with FerroCrypto 0.82.0 ===
+OK     control-leaky is detected (the harness can see a leak)
+CLEAN  aes128-soft  (ERROR SUMMARY: 0 errors)
+CLEAN  aes256-soft  (ERROR SUMMARY: 0 errors)
+CLEAN  aes-gcm  (ERROR SUMMARY: 0 errors)
+CLEAN  aes-ccm  (ERROR SUMMARY: 0 errors)
+CLEAN  aes-ccm8  (ERROR SUMMARY: 0 errors)
+CLEAN  chacha20-poly1305  (ERROR SUMMARY: 0 errors)
+CLEAN  chacha20-wide  (ERROR SUMMARY: 0 errors)
+CLEAN  poly1305  (ERROR SUMMARY: 0 errors)
+CLEAN  hmac-hkdf  (ERROR SUMMARY: 0 errors)
+CLEAN  ct-eq  (ERROR SUMMARY: 0 errors)
+CLEAN  x25519  (ERROR SUMMARY: 0 errors)
+CLEAN  x448  (ERROR SUMMARY: 0 errors)
+CLEAN  ed25519  (ERROR SUMMARY: 0 errors)
+CLEAN  p256  (ERROR SUMMARY: 0 errors)
+CLEAN  p384  (ERROR SUMMARY: 0 errors)
+CLEAN  p521  (ERROR SUMMARY: 0 errors)
+CLEAN  rsa-modexp  (ERROR SUMMARY: 0 errors)
+CLEAN  rsa-crt  (ERROR SUMMARY: 0 errors)
+CLEAN  ffdhe2048  (ERROR SUMMARY: 0 errors)
+CLEAN  ffdhe3072  (ERROR SUMMARY: 0 errors)
+CLEAN  ffdhe4096  (ERROR SUMMARY: 0 errors)
+CLEAN  ffdhe6144  (ERROR SUMMARY: 0 errors)
+CLEAN  ffdhe8192  (ERROR SUMMARY: 0 errors)

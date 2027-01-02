@@ -1,0 +1,9 @@
+=== test-clienthello-md5.py FAIL
+XPASS: 0
+====================
+FAILED:
+FAILED:
+	'sanity'
+	'sanity'
+	'sanity'
+	'sanity'
